@@ -14,7 +14,7 @@ Contact: alexander.kasprzyk@warwick.ac.uk. Office B2.35, Zeeman Building, Univer
 - [Summaries of all papers](https://kasprzyk.work/research/llms.txt): A detailed, plain-text summary of each of the 54 papers, preprints, report and PhD thesis on the Research page: what each proves, computes or conjectures, under which hypotheses, by which methods, and where its data and code are, with links to the PDFs. The most useful single resource for questions about this research.
 - [Students and Teaching](https://kasprzyk.work/teaching/index.html): Recruiting PhD students for 2027-28 to work on the Fanosearch programme (classifying Fano varieties via mirror symmetry), with how to apply; PhD students with their theses, postdocs, where each went next, and summer/MSc students.
 - [Talks](https://kasprzyk.work/talks/index.html): Lecture series, summer school courses and selected invited talks since 2010, with dates, venues and events.
-- [Outreach](https://kasprzyk.work/outreach/index.html): Press coverage (New Scientist, Science, Popular Mechanics, La Recherche and others, with PDFs) and public engagement.
+- [Policy Advice and Outreach](https://kasprzyk.work/outreach/index.html): Advice to the UK government on AI (secondment to the Office of the Chief Scientific Adviser; AI Safety Summit 2023; Royal Society and CETaS reports), courses on the foundations of AI for civil servants with the Imperial Policy Forum, press coverage (New Scientist, Science, The Guardian, La Recherche and others, with PDFs).
 - [Seminars, Conferences, and Workshops](https://kasprzyk.work/seminars/index.html): Current seminars, and conferences and workshops organised since 2006.
 
 ## Seminars
