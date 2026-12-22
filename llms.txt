@@ -1,0 +1,43 @@
+# Alexander M Kasprzyk
+
+> Academic website of Alexander M Kasprzyk, Reader in Pure Mathematics at the Mathematics Institute, University of Warwick. The site lists his publications (with PDFs and abstracts), datasets, students, and the seminars, conferences and workshops he has organised.
+
+His published work is in algebraic geometry and combinatorics: Fano varieties and their classification, toric geometry, lattice polytopes, mirror symmetry, and the use of machine learning and large-scale computation in pure mathematics. He is a co-author of the Graded Ring Database.
+
+Contact: alexander.kasprzyk@warwick.ac.uk. Office B2.35, Zeeman Building, University of Warwick, Coventry, CV4 7AL, United Kingdom.
+
+## Main pages
+
+- [Home and contact details](https://kasprzyk.work/index.html): Position, postal address and email.
+- [Research](https://kasprzyk.work/research/index.html): Full list of publications and preprints with PDFs, DOI and arXiv links and abstracts; edited volumes; datasets; software and other electronic resources; press coverage.
+- [Summaries of all papers](https://kasprzyk.work/research/llms.txt): A detailed, plain-text summary of each of the 54 papers, preprints, report and PhD thesis on the Research page: what each proves, computes or conjectures, under which hypotheses, by which methods, and where its data and code are, with links to the PDFs. The most useful single resource for questions about this research.
+- [Students and Teaching](https://kasprzyk.work/teaching/index.html): PhD students with their theses, postdocs, and summer/MSc students.
+- [Seminars, Conferences, and Workshops](https://kasprzyk.work/seminars/index.html): Current seminars, and conferences and workshops organised since 2006.
+
+## Seminars
+
+- [Online Algebraic Geometry Seminar](https://kasprzyk.work/seminars/ag.html): Past talks with speakers, titles, abstracts, and links to recordings and slides.
+- [Online Machine Learning Seminar](https://kasprzyk.work/seminars/ml.html): Past talks on the intersection of machine learning and mathematics, with abstracts and recordings.
+- [East Midlands Seminar in Geometry (EmSG)](https://kasprzyk.work/seminars/emsg.html): Algebraic geometry seminar held 2015-2020 at Nottingham, Loughborough, Leicester and Sheffield.
+- [Nottingham Algebraic Geometry Seminar Proceedings](https://kasprzyk.work/ag_proc/index.html): Papers contributed by seminar speakers.
+
+## Edited volumes
+
+- [Recent Developments in Algebraic Geometry](https://kasprzyk.work/reid/index.html): London Mathematical Society Lecture Note Series 478, Cambridge University Press, 2022. Table of contents with arXiv links.
+- [Interactions with Lattice Polytopes](https://kasprzyk.work/magdeburg/index.html): Springer Proceedings in Mathematics & Statistics 386, 2022. Table of contents with arXiv links.
+
+## External profiles and resources
+
+- [Graded Ring Database](http://www.grdb.co.uk/): Online database of graded rings in algebraic geometry, including classifications of toric varieties, polarised K3 surfaces, and Fano 3-folds and 4-folds.
+- [arXiv author page](https://arxiv.org/a/kasprzyk_a_1.html)
+- [Google Scholar](https://scholar.google.com/citations?user=88nglvkAAAAJ)
+- [ORCID](https://orcid.org/0000-0003-2340-5257)
+
+## Optional
+
+- [Lattice polytopes, with a view towards Geometry and Applications (2019)](https://kasprzyk.work/polytopes2019/index.html): Workshop page with schedule; [titles and abstracts](https://kasprzyk.work/polytopes2019/abstracts.html).
+- [ICMS 2020 Session: Databases in Mathematics](https://kasprzyk.work/icms-2020/index.html): Session page with talks and abstracts.
+- [Mirror Symmetry and Pencils of Calabi-Yau Motives (2015)](https://kasprzyk.work/workshops/mirrorsymmetry2015.html): Workshop page.
+- [Calf Seminar, 2003-2005](https://kasprzyk.work/calf/index.html): Historical record of the junior COW seminar; [abstracts](https://kasprzyk.work/calf/calfabs.html).
+- [M3P23 Computational Algebra & Geometry](https://kasprzyk.work/teaching/m3p23/index.html): Course materials, Imperial College London.
+- [Math3353 Computational Algebra](https://kasprzyk.work/teaching/math3353/index.html): Course materials, UNB.

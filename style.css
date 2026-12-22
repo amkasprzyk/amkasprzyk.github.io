@@ -1,235 +1,203 @@
+/* Design C — "Ledger": Swiss grid, section labels in the margin, monospace details. */
+
+/* ---- Palette and base ---- */
+:root {
+    color-scheme: light dark;
+    --bg: #ffffff; --ink: #111111; --muted: #666666; --rule: #dcdcdc; --accent: #3f6b32;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0e0e; --ink: #f1f1f1; --muted: #9a9a9a; --rule: #303030; --accent: #8dbb78; }
+}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
 body {
-	background: white;
-    margin-top: 50px;
-    margin-bottom: 50px;
-	margin-left: 85px;
-	margin-right: 85px;
-	font-family: Helvetica, Verdana, Arial, sans-serif;
-	line-height: 1.2em;
-	font-size: small;
+    margin: 0 auto; max-width: 66rem; padding: 2.5rem 1.5rem 4rem;
+    background: var(--bg); color: var(--ink);
+    font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+hr { width: 100%; height: 0; margin: 1.5rem 0; border: 0; border-top: 1px solid var(--rule); }
+
+/* Small presentational helpers (replace <center>, align, valign, width and inline styles) */
+.center { text-align: center; }
+img.block { display: block; }
+.center > img.block { margin: 0 auto; }
+.overline { text-decoration: overline; }
+table.fullwidth { width: 100%; }
+td.right { text-align: right; }
+tr.top { vertical-align: top; }
+
+/* Ukraine stripe on the home page */
+#solidatiry { position: absolute; top: 0; left: 0; right: 0; height: 10px; background: linear-gradient(#0057b7 50%, #ffd700 50%); }
+
+/* ---- Page headings (h1.title is the page title; h2.title a later section title) ---- */
+:is(h1, h2).title { margin: 3rem 0 1rem; padding-top: 0.6rem; border-top: 3px solid var(--accent); font-size: 1.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+:is(h1.title, div > h2.title):first-of-type { margin-top: 0.5rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.1; letter-spacing: -0.025em; }
+:is(h1, h2).title a { text-decoration: none; }
+p.owner { margin: 0.5rem 0 0; padding-top: 0.6rem; border-top: 3px solid var(--accent); font: 500 0.8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+p.owner a { color: var(--accent); text-decoration: none; }
+p.owner a:hover { text-decoration: underline; }
+p.owner + h1.title { margin-top: 0.35rem; padding-top: 0; border-top: 0; }
+h2.section { margin: 2.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--ink); font: 500 0.75rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+
+/* ---- Navigation: in-page links under the title, site links in the footer ---- */
+ul.topnavigation, ul.navigation { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font: 0.8rem/1.6 var(--mono); }
+ul.topnavigation { margin-bottom: 1rem; }
+ul.navigation { margin-top: 4rem; padding-top: 0.75rem; border-top: 3px solid var(--accent); }
+p.maintained { margin: 2rem 0 0; font: 0.75rem/1.6 var(--mono); color: var(--muted); }
+
+/* ---- Publication lists (research/, edited volumes) ---- */
+.publications { margin: 0; padding-left: 2.5rem; }
+ul.publications { list-style: none; padding-left: 0; }
+.publications li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.publications li::marker { font: 0.75rem var(--mono); color: var(--accent); }
+.publications li > a:first-child { color: var(--ink); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.publications li > a:first-child:hover { color: var(--accent); }
+.publications li > a:first-child :is(i, cite) { font-style: normal; }
+.publications li > sup { font: 0.72rem var(--mono); vertical-align: baseline; white-space: nowrap; }
+.publications li > sup a { color: var(--accent); }
+
+/* ---- Bulleted lists (teaching/) ---- */
+.itemize { margin: 0; padding: 0.5rem 0 0 1.1rem; }
+.itemize li { margin: 0.35rem 0; }
+.itemize li::marker { color: var(--accent); }
+.itemize li ul li, li.university, li.course { list-style: none; }
+li.coursename { font-weight: 700; }
+
+/* ---- Seminar and talk listings ---- */
+ul.seminar { list-style: none; margin: 0; padding: 0; }
+ul.talk { list-style: none; margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.talk li.date, .talk li.location { font: 0.78rem/1.6 var(--mono); color: var(--accent); }
+.talk li.location { color: var(--muted); }
+.talk li.speaker, .talk li.workshopspeaker { font-weight: 700; font-size: 1.1rem; }
+.talk li.title, .talk li.reading { font-style: italic; }
+.talk li.abstract { margin: 0.4rem 0; font-size: 0.925rem; color: var(--muted); max-width: 46rem; }
+.date li { font-weight: 700; }
+.time li { list-style: none; font-weight: normal; }
+ul.address { list-style: none; margin: 0 0 1em 1em; padding: 0; }
+
+/* ---- Workshop schedule tables ---- */
+.schedule { overflow-x: auto; }
+.schedule table { border-collapse: collapse; font-size: 0.875rem; }
+.schedule :is(td, th) { padding: 0.3rem 0.75rem; border-right: 1px solid var(--rule); }
+.schedule th { text-align: inherit; font-weight: normal; }
+.schedule .empty { border: none; }
+.schedule .heading { font: 500 0.75rem var(--mono); text-transform: uppercase; border-bottom: 2px solid var(--ink); border-right: none; }
+.schedule .time { font-family: var(--mono); border-right: 2px solid var(--ink); }
+.schedule .odd { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+
+/* ---- Abstracts (collapsed until clicked) ---- */
+details.abstract { margin-top: 0.4rem; }
+details.abstract summary { display: block; width: fit-content; cursor: pointer; list-style: none; color: var(--accent); user-select: none; font: 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+details.abstract summary::-webkit-details-marker { display: none; }
+details.abstract summary::before { content: "+\00a0"; }
+details.abstract[open] summary::before { content: "\2212\00a0"; }
+details.abstract summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+details.abstract p, details.abstract > div { margin: 0.5rem 0 0.25rem; font-size: 0.925em; max-width: 46rem; padding-left: 0.9rem; border-left: 2px solid var(--accent); color: var(--ink); }
+
+/* ---- Workshop pages (polytopes2019/, workshops/, icms-2020/) ---- */
+div.header { margin-bottom: 1rem; }
+div.header h1 { margin: 0.5rem 0 0.75rem; padding-top: 0.6rem; border-top: 3px solid var(--accent); font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
+div.header h1 a { text-decoration: none; }
+div.header h2 { margin: 0; font: 0.8rem/1.7 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+h3 { margin: 0 0 0.6rem; font: 500 0.75rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+main > h3 { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
+div.description, div.note, div.funding, div.speakers, div.schedule { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
+div.description p:first-child, h3 + p { margin-top: 0; }
+div.description { font-size: 1.15rem; line-height: 1.45; }
+div.description p { max-width: 46rem; }
+div.speakers ul { list-style: none; margin: 0; padding: 0; }
+div.speakers li { padding: 0.15rem 0; break-inside: avoid; }
+.talk li.abstract details.abstract { margin-top: 0; }
+.talk li.abstract details.abstract > div { font-size: 1em; }
+
+/* ---- Home page ---- */
+body.home { min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; }
+#wrapper { width: 100%; display: grid; grid-template-columns: 1fr 15rem; gap: 3rem; align-items: end; }
+#photo { grid-column: 2; grid-row: 1; }
+#photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 60% 0; border-bottom: 4px solid var(--accent); }
+#details { grid-column: 1; grid-row: 1; }
+#name { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+#jobtitle { margin: 1rem 0 0; font: 0.85rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+#links ul, #address { list-style: none; margin: 0; padding: 0; }
+#links { margin-top: 2.5rem; border-bottom: 1px solid var(--ink); }
+#links a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--ink); font-size: 1.2rem; font-weight: 500; text-decoration: none; }
+#links a:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+#contact { margin-top: 1.5rem; font: 0.8rem/1.7 var(--mono); color: var(--muted); }
+#address { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+#address li:not(:last-child):not(#email)::after { content: " /"; color: var(--rule); }
+#address li:nth-last-child(2)::after { content: none !important; }
+#email { flex-basis: 100%; margin-top: 0.4rem; overflow-wrap: anywhere; }
+#email a { color: var(--accent); }
+
+/* ---- Wide screens: two-column grid with section labels in the left margin ----
+   Every other page is <body> > header, main, footer. Those three (and the <nav>s in
+   header and footer) are display: contents, so their children are the grid items. */
+@media (min-width: 56rem) {
+    body:not(.home) > :is(header, main, footer), body:not(.home) > :is(header, footer) > nav { display: contents; }
+    body:not(.home), body:not(.home) > main > div:not(.center) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+    body:not(.home) > main > *, body:not(.home) > main > div > * { grid-column: 2; }
+    body:not(.home) > header > *, body:not(.home) > :is(header, footer) > nav > *, body:not(.home) > main > :is(div:not(.center), h2.title) { grid-column: 1 / -1; }
+    body:not(.home) > footer > p.maintained { grid-column: 2; }
+    body:not(.home) h2.section { grid-column: 1; position: sticky; top: 1rem; min-height: 4rem; box-sizing: border-box; background: var(--bg); }
+    body:not(.home) h2.section + * { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+    body:not(.home) > main > h2.section::after { content: ""; position: absolute; top: -1px; left: 100%; width: 2rem; border-top: 1px solid var(--ink); }
+    body:not(.home) > main > div:not(.center) { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
+    body:not(.home) > main > div > h2.section, body:not(.home) > main > div > h2.section + * { margin-top: 0; padding-top: 0; border-top: 0; }
+    body:not(.home) > main > div > h2.section { grid-row: 1 / span 20; }
+    body:not(.home) > main > div:is(.description, .note, .funding, .speakers, .schedule) { display: block; position: relative; padding-left: 15rem; }
+    body:not(.home) > main > div:is(.description, .note, .funding, .speakers, .schedule) > h3 { position: absolute; left: 0; top: 0.75rem; width: 13rem; margin: 0; }
+    body:not(.home) > main > div.speakers ul { columns: 2; column-gap: 2rem; }
+    body:not(.home) > main > ul.address { margin-bottom: 2em; }
+    body:not(.home) > main > h3 { grid-column: 1; position: sticky; top: 1rem; min-height: 4rem; box-sizing: border-box; background: var(--bg); }
+    body:not(.home) > main > h3 + * { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+    body:not(.home) > main > h3::after { content: ""; position: absolute; top: -1px; left: 100%; width: 2rem; border-top: 1px solid var(--ink); }
 }
 
-#solidatiry{
-    width: 100%;
-    height: 50px;
-    background-image: url("images/ukraine.jpeg");
-    background-size: 100% 100%;
+/* ---- Phones ---- */
+@media (max-width: 44rem) {
+    body { padding: 2rem 1.1rem 3rem; }
+    body.home { align-items: flex-start; padding-top: 2.75rem; }
+    #wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
+    #photo { grid-column: 1; grid-row: 1; width: 7.5rem; }
+    #details { grid-row: 2; }
+    #links a { font-size: 1.05rem; }
 }
 
-a {
-	text-decoration: none;
-	border: 0px;
-}
+/* ---- Rules for single pages (formerly <style> blocks in those pages) ---- */
+/* :where() keeps each selector's specificity as it was in the page's own <style> */
 
-a:link {
-	border-bottom: 1px dotted #AAA;
-	color: #444;
-}
+/* personal/index.html */
+#socialmedia { padding: 0.25em 0 1.5em 1em; list-style-type: none; }
+#socialmedia img { height: 16px; width: 16px; padding: 0 5px 0 1px; vertical-align: top; }
+#socialmedia li { display: inline; margin: 0.5em 1em 0.5em 0.5em; }
 
-a:visited {
-	border-bottom: 1px dotted #AAA;
-	color: #444;
-}
+/* teaching/index.html */
+:where(body.teaching) ul { padding-left: 20px; }
+:where(body.teaching) li.university { list-style-type: none; margin-bottom: 0; padding-bottom: 0.25em; }
+:where(body.teaching) li.year { padding-bottom: 0.25em; }
+:where(body.teaching) li.course { list-style-type: none; margin-bottom: 0; }
 
-a:hover {
-	border-bottom: 1px solid #AAA;
-	color: #444;
-}
+/* teaching/math3353/index.html */
+:where(body.math3353) ul.assignments { list-style-type: none; }
+:where(body.math3353) ul.assignments li { padding-top: 1px; }
+:where(body.math3353) li.week { list-style-type: disc; font-weight: bold; }
 
-ul.navigation {
-    margin: 0;
-    padding: 0;
-    margin-top: 15px;
-    padding-top: 15px;
-    list-style-type: none;
-    text-align: center;
-    border-top: 1px solid #022553;
-}
+/* teaching/math1003/assignments.html */
+:where(body.math1003-assignments) li { list-style-type: none; margin: 0; border: 0; padding: 0; }
+:where(body.math1003-assignments) li.week { list-style-type: disc; font-weight: bold; }
+:where(body.math1003-assignments) li.normli { list-style-type: disc; }
 
-ul.navigation li {
-	margin: 0px;
-	padding-left: 10px;
-	padding-right: 10px;
-	display: inline;
-}
+/* calf/index.html */
+:where(body.calf-index) li { list-style-type: none; margin: 0; border: 0; }
+:where(body.calf-index) li.event { list-style-position: outside; list-style-type: disc; }
 
-ul.topnavigation {
-    margin: 0;
-    padding: 0;
-    padding-bottom: 1em;
-    padding-top: 1em;
-    list-style-type: none;
-    text-align: center;
-}
-
-ul.topnavigation li {
-    margin: 0px;
-    padding-left: 10px;
-    padding-right: 10px;
-    display: inline;
-}
-
-h1.title {
-	margin-top: 1.5em;
-	margin-bottom: 10px;
-	padding-bottom: 0.25em;
-	font-size: medium;
-	font-weight: bold;
-    border-bottom: 1px solid #022553;
-}
-
-h1.title a:link {
-    border-bottom: none;
-    color: black;
-}
-
-h1.title a:hover {
-    color: #444;
-}
-
-h2.section {
-	margin-top: 1.25em;
-	font-size: small;
-	font-weight: bold;
-}
-
-.publications li {
-	line-height: 1.4em;
-    padding-top: 0.25em;
-    padding-bottom: 0.25em;
-}
-
-.publications sup {
-    font-size: 7pt;
-}
-
-.itemize li {
-	list-style-type: disc;
-	margin: 0px;
-    margin-top: 5px;
-    margin-bottom: 5px;
-	border: 0px;
-	padding: 0px;
-}
-
-.itemize li ul li {
-    list-style-type: none;
-}
-
-li.coursename {
-    font-weight: bold;
-}
-
-ul.seminar {
-    line-height: 1.3em;
-}
-
-.seminar li {
-    margin-top: 0.25em;
-    margin-bottom: 0.25em;
-}
-
-ul.talk {
-    padding: 0px;
-    padding-top: 0.5em;
-    padding-bottom: 0.5em;
-    margin: 0px;
-}
-
-.talk li {
-    list-style-type: none;
-}
-
-.talk li.date {
-    font-weight: bold;
-}
-
-.talk li.location {
-}
-
-.talk li.speaker {
-    margin-top: 0.25em;
-    padding-top: 0.25em;
-    border-top: 1px dotted #AAA;
-    font-weight: bold;
-}
-
-.talk li.workshopspeaker {
-    margin-top: 0.25em;
-    padding-top: 0.25em;
-    border-bottom: 1px dotted #AAA;
-    font-weight: bold;
-}
-
-.talk li.workshopspeaker a:link {
-	border-bottom: none;
-}
-
-.talk li.reading {
-    margin-top: 0.25em;
-    padding-top: 0.25em;
-    border-top: 1px dotted #AAA;
-    font-style: italic;
-}
-
-.talk li.title {
-    padding-top: 0.25em;
-    font-style: italic;
-}
-
-.talk li.abstract {
-    padding-top: 0.25em;
-}
-
-.date li {
-    font-weight: bold;
-}
-
-.time li {
-    list-style-type: none;
-    font-weight: normal;
-}
-
-ul.address {
-    margin: 0;
-    padding: 0;
-    margin-left: 1em;
-    list-style-type: none;
-}
-
-.schedule table
-{
-    border-collapse: collapse;
-}
-
-.schedule td
-{
-    padding-top: 2px;
-    padding-bottom: 2px;
-    padding-left: 0.75em;
-    padding-right: 0.75em;
-    border-right: dotted 1px #CCCCCC;
-}
-
-.schedule .empty
-{
-    border: none;
-}
-
-.schedule .heading
-{
-    font-weight: bold;
-    border-bottom: solid black 1px;
-    border-right: none;
-}
-
-.schedule .time
-{
-    border-right: solid black 1px;
-}
-
-.schedule .odd
-{
-    border-top: dotted 1px #CCCCCC;
-    background: #EEEEEE;
-}
+/* calf/calfabs.html */
+:where(body.calf-abstracts) li { list-style-type: none; margin: 0; border: 0; padding: 0; }
+:where(body.calf-abstracts) li.author { list-style-type: disc; font-weight: bold; }
+:where(body.calf-abstracts) li.talktitle { font-style: italic; }
+:where(body.calf-abstracts) li.abstract { margin-left: 15px; margin-right: 10px; }
+:where(body.calf-abstracts) li.abstract p { margin-top: 0.5em; margin-bottom: 0.5em; }
+:where(body.calf-abstracts) .university { font-weight: normal; font-style: normal; }
