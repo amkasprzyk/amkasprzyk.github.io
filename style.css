@@ -159,20 +159,27 @@ body.home { min-height: 100vh; min-height: 100svh; box-sizing: border-box; displ
     body:not(.home) > main, body:not(.home) > main > div:not(.center) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
     body:not(.home) > main > *, body:not(.home) > main > div > * { grid-column: 2; }
     body:not(.home) > main > :is(div:not(.center), h2.title) { grid-column: 1 / -1; }
+    #highlights { grid-column: 1 / -1; }
     body:not(.home) > footer > p.maintained { margin-left: 16rem; }
-    body:not(.home) h2.section { grid-column: 1; position: sticky; top: 1rem; min-height: 4rem; box-sizing: border-box; background: var(--bg); text-align: right; }
+    body:not(.home) h2.section { grid-column: 1; position: sticky; top: 1rem; min-height: 4rem; box-sizing: border-box; background: var(--bg); text-align: right; line-height: 1.5; }
     body:not(.home) h2.section + * { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+    body:not(.home) h2.section + :is(div, ul, ol) { padding-top: 0.75rem; }
+    body:not(.home) h2.section + div > :first-child { margin-top: 0; }
+    body:not(.home) h2.section + :is(ul, ol) > li:first-child { margin-top: 0; padding-top: 0; }
+    body:not(.home) h2.section + div > :is(ul, ol):first-child > li:first-child { margin-top: 0; }
     body:not(.home) > main > h2.section::after, body:not(.home) > main > div > h2.section::after { content: ""; position: absolute; top: -1px; left: 100%; width: 2rem; border-top: 1px solid var(--ink); }
+    body:not(.home) h2.section + *, body:not(.home) > main > h3 + * { position: relative; }
+    body:not(.home) h2.section + *::before, body:not(.home) > main > h3 + *::before { content: ""; position: absolute; top: -1px; left: -1rem; width: 1rem; border-top: 1px solid var(--ink); }
     body:not(.home) > main > div:not(.center) { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
     body:not(.home) > main > div:has(> h2.section) { padding-top: 0; border-top: 0; }
     body:not(.home) > main > div > h2.section, body:not(.home) > main > div > h2.section + * { margin-top: 0; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
     body:not(.home) > main > div > h2.section { grid-row: 1 / span 20; }
-    body.outreach > main > div.bio { display: block; grid-column: 2; padding-top: 0; }
+    body.outreach > main > div.bio { display: block; grid-column: 2; padding-top: 0.75rem; }
     body:not(.home) > main > div:is(.description, .note, .funding, .speakers, .schedule) { display: block; position: relative; padding-left: 16rem; }
-    body:not(.home) > main > div:is(.description, .note, .funding, .speakers, .schedule) > h3 { position: absolute; left: 0; top: 0.75rem; width: 13rem; margin: 0; text-align: right; }
+    body:not(.home) > main > div:is(.description, .note, .funding, .speakers, .schedule) > h3 { position: absolute; left: 0; top: 0.75rem; width: 13rem; margin: 0; text-align: right; line-height: 1.5; }
     body:not(.home) > main > div.speakers ul { columns: 2; column-gap: 2rem; }
     body:not(.home) > main > ul.address { margin-bottom: 2em; }
-    body:not(.home) > main > h3 { grid-column: 1; position: sticky; top: 1rem; min-height: 4rem; box-sizing: border-box; background: var(--bg); text-align: right; }
+    body:not(.home) > main > h3 { grid-column: 1; position: sticky; top: 1rem; min-height: 4rem; box-sizing: border-box; background: var(--bg); text-align: right; line-height: 1.5; }
     body:not(.home) > main > h3 + * { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
     body:not(.home) > main > h3::after { content: ""; position: absolute; top: -1px; left: 100%; width: 2rem; border-top: 1px solid var(--ink); }
 }
