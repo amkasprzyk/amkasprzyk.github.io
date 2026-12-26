@@ -1,0 +1,24 @@
+name: Check site and research guides
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/build_research_guides.py --check
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download Nu Html Checker
+        run: curl --fail --location --retry 3 https://github.com/validator/validator/releases/download/latest/vnu.jar --output "$RUNNER_TEMP/vnu.jar"
+      - name: Check HTML, CSS and site properties
+        run: python3 scripts/check_site.py --vnu-jar "$RUNNER_TEMP/vnu.jar"

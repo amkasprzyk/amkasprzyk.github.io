@@ -1,0 +1,32 @@
+# Quantum periods for certain four-dimensional Fano manifolds (2020)
+
+Last updated: 2026-12-26.
+
+These summaries were prepared with AI assistance and checked against the papers. The papers themselves are authoritative; consult the linked PDF for precise statements, hypotheses and proofs.
+
+[Research summaries](https://kasprzyk.work/research/summaries/index.md) · [Glossary](https://kasprzyk.work/research/summaries/glossary.md) · [All summaries](https://kasprzyk.work/research/llms.txt)
+
+- Authors: Tom Coates, Sergey Galkin, Alexander M Kasprzyk and Andrew Strangeway
+- Published: Experimental Mathematics, 29 (2020), no. 2, 183-221.
+- Links: [PDF](https://kasprzyk.work/research/pdf/known_4d_periods.pdf) (46 pages) · [arXiv:1406.4891](https://arxiv.org/abs/1406.4891) · [doi:10.1080/10586458.2018.1448018](https://doi.org/10.1080/10586458.2018.1448018) · MathSciNet MR4101417
+
+**Summary.** Collects a list of known four-dimensional Fano manifolds and computes their quantum periods: all those of Fano index r > 1 (35 cases), all toric ones, all products of lower-dimensional Fano manifolds, and three complete intersections in a projective bundle over ℙ^4. For the 35 manifolds with r > 1 it also computes candidate quantum differential operators numerically: 24 are extremal and the remaining 11 have ramification defect 1.
+
+**Background.** The quantum period G_X(t) = 1 + Σ_{d≥1} c_d t^d of a Fano manifold X is a generating function for certain genus-zero Gromov–Witten invariants c_d of X; the regularized quantum period Ĝ_X(t) = 1 + Σ_{d≥1} d! c_d t^d satisfies the regularized quantum differential equation L_X Ĝ_X ≡ 0. The Fano index of X is the largest integer r such that −K_X = rH for some ample divisor H. A local system V on ℙ^1 minus a finite set S has ramification defect rf(V) − 2 rk(V), where rf(V) = Σ_{s∈S} dim(V_x/V_x^{T_s}) and T_s is the monodromy around s; it is called extremal if the defect is zero.
+
+**Main results.**
+- Index r > 1 (§§3–6): the paper recalls the classification — ℙ^4 (r = 5); the quadric Q^4 ⊂ ℙ^5 (r = 4); six del Pezzo fourfolds FI^4_1,…,FI^4_6 (r = 3); and, for r = 2, 9 examples up to deformation with Picard rank ρ = 1 (V^4_k, of degree 16k) and 18 deformation families with ρ > 1 (MW^4_1,…,MW^4_18, classified by Mukai and Wiśniewski) — and gives a formula for the quantum period of each, for example G_{ℙ^4}(t) = Σ_{d≥0} t^{5d}/(d!)^5.
+- The paper proves that, for V = ℂ^4, a general element of the linear system |L| on the partial flag manifold Fl_{1,2}(V), where L is O(1) for the projective bundle Fl_{1,2}(V) → ℙ(V), is ℙ(E^∨) with E → ℙ(V) the null-correlation bundle of Szurek–Wiśniewski (Proposition 6.2). This is used to compute the quantum period of MW^4_11 = ℙ_{ℙ^3}(E^∨).
+- Toric manifolds (§7): the quantum periods of all four-dimensional Fano toric manifolds, classified by Batyrev and Sato and written BØS^4_k after Øbro's list, are computed from Givental's mirror theorem (Theorem 2.1, recalled).
+- Index 1 (§8): quantum periods of four-dimensional products of lower-dimensional Fano manifolds follow from the product formula G_{X×Y} = G_X G_Y (Theorem 2.4, recalled). The paper also gives the quantum periods of three complete intersections Str_1, Str_2, Str_3 of Picard rank two in the 9-dimensional projective bundle F = ℙ(Ω^2_{ℙ^4}(2)); the first two were determined in Strangeway's thesis, and Str_3 was omitted there.
+- Quantum differential operators (§9, Appendix B): for each of the 35 manifolds with r > 1 the paper computes numerically, from 500 terms of the Taylor expansion of the quantum period, a candidate for the operator L_X annihilating Ĝ_X of lowest order in D = t d/dt and then of lowest degree in t, and checks that it is Fuchsian; the authors state that these operators have not been rigorously proven correct. In 24 cases the local system of solutions is extremal; in the remaining 11 (FI^4_5, ℙ^2 × ℙ^2, V^4_10, V^4_14, MW^4_4, MW^4_5, MW^4_7, MW^4_8, MW^4_10, MW^4_12, MW^4_17) it has ramification defect 1.
+- Example (§6.2.17, §B.34): for MW^4_17 = ℙ^1 × B^3_7, where B^3_7 is the blow-up of ℙ^3 at a point, the regularized quantum differential equation of each factor is extremal but that of the product is not.
+- Ten terms of the Taylor expansion of the regularized quantum period suffice to distinguish all of the four-dimensional Fano manifolds considered (Appendix A).
+
+**Methods.** Quantum periods come from Givental's mirror theorem for toric complete intersections, in forms recalled from "Quantum periods for 3-dimensional Fano manifolds", together with the product formula, the Quantum Lefschetz theorem, and the Abelian/non-Abelian Correspondence of Ciocan-Fontanine–Kim–Sabbah for subvarieties of Grassmannians and of a partial flag manifold. For MW^4_4, a double cover of ℙ^2 × ℙ^2 branched over a divisor of bidegree (2,2), the computation uses twisted I-functions for toric complete intersections (Coates–Corti–Iritani–Tseng) and an improved Quantum Lefschetz theorem (Coates). The operator L_X is found from the linear system that L_X Ĝ_X ≡ 0 imposes on its coefficients, made highly over-determined; ramification is computed by exact linear algebra following Kedlaya, using Steel's symbolic implementation of the algebraic closure of ℚ in Magma.
+
+**Data and code.** Appendix A gives, for each manifold, the degree (−K_X)^4, the Picard rank ρ_X and the first few Taylor coefficients of Ĝ_X, in five tables divided by Fano index: Tables 1–4 (r = 5, 4, 3, 2; with 1, 1, 6 and 27 entries) are complete, and Table 5 (r = 1; 237 entries) is described as very far from complete. Appendix B records each operator L_X with its local log-monodromies in Jordan normal form and its ramification defect. The paper is accompanied by fully-commented source code in Magma, released under a Creative Commons CC0 license.
+
+**Context.** The paper presents itself as the first step towards implementing the program of "Mirror symmetry and Fano manifolds" (2013) to find and classify four-dimensional Fano manifolds using mirror symmetry, using techniques from "Quantum periods for 3-dimensional Fano manifolds" (2016). It recalls that for every 3-dimensional Fano manifold the regularized quantum differential equation is extremal.
+
+**Keywords.** Fano manifolds, 4-folds, quantum period, regularized quantum differential equation, mirror symmetry, Fano index, toric Fano manifolds, abelian/non-abelian correspondence, ramification defect, Gromov–Witten invariants

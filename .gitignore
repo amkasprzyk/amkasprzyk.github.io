@@ -1,0 +1,12 @@
+# macOS folder metadata
+.DS_Store
+
+# Python bytecode from the maintenance scripts
+__pycache__/
+*.pyc
+*.pyo
+
+# Local Jekyll builds and cache files
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata

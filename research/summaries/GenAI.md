@@ -1,0 +1,29 @@
+# The Rapid Rise of Generative AI: Assessing risks to safety and security (2023)
+
+Last updated: 2026-12-26.
+
+These summaries were prepared with AI assistance and checked against the papers. The papers themselves are authoritative; consult the linked PDF for precise statements, hypotheses and proofs.
+
+[Research summaries](https://kasprzyk.work/research/summaries/index.md) · [Glossary](https://kasprzyk.work/research/summaries/glossary.md) · [All summaries](https://kasprzyk.work/research/llms.txt)
+
+- Authors: Ardi Janjeva, Alexander Harris, Sarah Mercer, Alexander M Kasprzyk and Anna Gausen
+- Published: Centre for Emerging Technology and Security (CETaS) Research Report, 2023.
+- Links: [PDF](https://kasprzyk.work/research/pdf/GenAI.pdf) (87 pages) · [CETaS](https://cetas.turing.ac.uk/publications/rapid-rise-generative-ai)
+
+**Summary.** A research report of the Centre for Emerging Technology and Security (CETaS) at The Alan Turing Institute, dated December 2023, on the implications of generative AI for UK national security. It assesses malicious and incidental risks, uses in intelligence work and governance options, and makes recommendations to named UK bodies. Its central judgement is that in most cases generative AI augments pre-existing societal risks, amplifying them in speed and scale, rather than posing completely novel ones.
+
+**Key findings.**
+- Sources of risk: malicious use may come from state actors, non-state hostile actors and lone actors; most interviewees felt there was not yet sufficient evidence to say whether state adversaries or lone actors would pose the greater national security risk, though non-state actors could gain a marginal benefit from a much lower barrier to entry. Incidental risks from improper AI adoption, in critical national infrastructure, public services, the private sector and individual "DIY" experimentation, were deemed by many interviewees more of a threat.
+- Digital security: generative AI can help less technically able users experiment with cyberattack techniques; less certain is whether it will enable wholly new types of cyberattack, the most significant longer-term concern. The report found a clear consensus on capability increase in targeting and fraud and highlights AI-generated child sexual abuse material (CSAM) as a high-risk growth area.
+- Physical security: for biochemical weapons the technical leap from prompting a chatbot to synthesising lethal materials limits the utility for low-skill actors. There is evidence of early terrorist experimentation, with clear potential for medium-to-long-term risk, but limited evidence of imminent or widespread adoption.
+- Political security: disinformation was the risk most referenced in interviews. Generative AI could be a force multiplier for political disinformation, and an AI-enabled information operation in the hours or days preceding an election would be challenging to identify and discredit; but generative AI may help produce false content, not necessarily distribute it.
+- Intelligence: generative AI tools are currently too unreliable and error-prone to be trusted in the highest-stakes contexts; in intelligence analysis their role is best understood as enhancing individual productivity, with frequent human validation. Autonomous agents could be an accelerating force, but risk unpredictable or misaligned outcomes until the underlying large language models (LLMs) give reliable and accurate responses.
+- Governance: policy needs signalling and reporting mechanisms (watermarking, which "will not be a silver bullet", disclosure, evaluation, release strategies) and "red lines" in the highest-risk contexts. In the immediate term, expanding existing legislation to cover generative AI should take priority over AI-specific legislation or banning individual AI services.
+- Recommendations: the new AI Safety Institute should prioritise multi-layered, socio-technical system evaluation and create a centralised register of model and system cards. The UK national security community must ensure that operationally deployed generative AI warns users about the accuracy and reliability of outputs and that LLM-augmented agent-based systems meet stated requirements, including "human-in-loop" functionality, and should support a joint industry-academia initiative on voice cloning. The National Cyber Security Centre and Cabinet Office should develop guidance for safe generative AI use across government.
+- Further recommendations: the Electoral Commission, with Ofcom, should develop electoral rules for political parties' use of generative AI before the upcoming Parliamentary elections; the Home Office and Counter Terrorism Policing should commission research on terrorist uses; generative AI should be retrospectively included in the monitoring framework of the proposed National Biosurveillance Network; the Home Office should clarify the legal status of models trained on CSAM; and UK law enforcement, led by the National Crime Agency, should coordinate with INTERPOL to create a database of models used to generate CSAM.
+
+**Methods.** The study addresses four research questions, drawing on semi-structured interviews and focus groups held between June and September 2023 with 50 participants across academia, civil society organisations, government and industry; a closed CETaS workshop on LLMs and terrorism in October 2023; a targeted literature review; and two case studies of language agents (an evaluation of the GitHub project LLM_OSINT for open-source intelligence, and Gen-MAS-Sim, a project simulating human behaviours). It names its lack of dedicated legal expertise as a limitation.
+
+**Context.** Writing coincided with the UK's AI Safety Summit in November 2023 and the announcement of a new AI Safety Institute.
+
+**Keywords.** generative AI, large language models, national security, disinformation, fraud, intelligence analysis, autonomous agents, AI governance

@@ -2,6 +2,10 @@
 
 > Academic website of Alexander M Kasprzyk, Reader in Pure Mathematics at the Mathematics Institute, University of Warwick. The site lists his publications (with PDFs and abstracts), datasets, students, and the seminars, conferences and workshops he has organised.
 
+Last updated: 2026-12-23.
+
+For mathematical questions, start with the [research summary index](https://kasprzyk.work/research/summaries/index.md). It links to one Markdown file per paper, grouped by topic, so only the relevant summaries need to be retrieved. The [complete collection](https://kasprzyk.work/research/llms.txt) remains available in one file.
+
 His published work is in algebraic geometry and combinatorics: Fano varieties and their classification, toric geometry, lattice polytopes, mirror symmetry, and the use of machine learning and large-scale computation in pure mathematics. He is a co-author of the Graded Ring Database.
 
 Contact: alexander.kasprzyk@warwick.ac.uk. Office B2.35, Zeeman Building, University of Warwick, Coventry, CV4 7AL, United Kingdom.
@@ -9,13 +13,14 @@ Contact: alexander.kasprzyk@warwick.ac.uk. Office B2.35, Zeeman Building, Univer
 ## Main pages
 
 - [Home and contact details](https://kasprzyk.work/index.html): Position, postal address and email.
-- [About](https://kasprzyk.work/about/index.html): Short biography and research interests.
-- [Research](https://kasprzyk.work/research/index.html): Full list of publications and preprints with PDFs, DOI and arXiv links and abstracts; edited volumes; datasets; software and other electronic resources.
-- [Summaries of all papers](https://kasprzyk.work/research/llms.txt): A detailed, plain-text summary of each of the 54 papers, preprints, report and PhD thesis on the Research page: what each proves, computes or conjectures, under which hypotheses, by which methods, and where its data and code are, with links to the PDFs. The most useful single resource for questions about this research.
-- [Students and Teaching](https://kasprzyk.work/teaching/index.html): Recruiting PhD students for 2027-28 to work on the Fanosearch programme (classifying Fano varieties via mirror symmetry), with how to apply; PhD students with their theses, postdocs, where each went next, and summer/MSc students.
+- [About](https://kasprzyk.work/about/index.html): Research interests, editorial leadership, advisory roles and a short biography.
+- [Research](https://kasprzyk.work/research/index.html): Research highlights on Laurent inversion, the Graded Ring Database and machine learning, followed by publications and preprints with PDFs, DOI and arXiv links and abstracts; edited volumes; datasets; software.
+- [Research summary index](https://kasprzyk.work/research/summaries/index.md): Compact topic guide and links to individual paper summaries; [browser-friendly index](https://kasprzyk.work/research/summaries/index.html).
+- [Summaries of all papers](https://kasprzyk.work/research/llms.txt): A detailed, plain-text summary of each of the 54 papers, preprints, report and PhD thesis on the Research page: what each proves, computes or conjectures, under which hypotheses, by which methods, and where its data and code are, with links to the PDFs. Use this for the complete collection, or the compact index above for selective retrieval.
+- [Students and Teaching](https://kasprzyk.work/teaching/index.html): Recruiting PhD students for 2027-28 to work on the Fanosearch programme (classifying Fano varieties via mirror symmetry), with how to apply; Warwick algebraic geometry teaching, course materials, undergraduate research and mentoring; former PhD students with their theses, postdocs, where each went next, and summer/MSc students.
 - [Talks](https://kasprzyk.work/talks/index.html): Lecture series, summer school courses and selected invited talks since 2010, with dates, venues and events.
-- [Policy Advice and Outreach](https://kasprzyk.work/outreach/index.html): Advice to the UK government on AI (secondment to the Office of the Chief Scientific Adviser; AI Safety Summit 2023; Royal Society and CETaS reports), courses on the foundations of AI for civil servants with the Imperial Policy Forum, press coverage (New Scientist, Science, The Guardian, La Recherche and others, with PDFs).
-- [Seminars, Conferences, and Workshops](https://kasprzyk.work/seminars/index.html): Current seminars, and conferences and workshops organised since 2006.
+- [Policy Advice and Outreach](https://kasprzyk.work/outreach/index.html): AI courses for over 200 participants with the Imperial Policy Forum; contributions to Royal Society and CETaS reports; advice on AI in science; dated press coverage (New Scientist, Science, The Guardian, La Recherche and others, with PDFs).
+- [Seminars, Conferences, and Workshops](https://kasprzyk.work/seminars/index.html): Online seminar archives and recordings, and conferences and workshops organised since 2006.
 
 ## Seminars
 
@@ -25,6 +30,8 @@ Contact: alexander.kasprzyk@warwick.ac.uk. Office B2.35, Zeeman Building, Univer
 - [Nottingham Algebraic Geometry Seminar Proceedings](https://kasprzyk.work/ag_proc/index.html): Papers contributed by seminar speakers.
 
 ## Edited volumes
+
+- [Angles of Geometry: Proceedings of the Nottingham Geometry Seminar](https://kasprzyk.work/ag_proc/index.html): Edited by Livia Campo, Johannes Hofscheier and Alexander Kasprzyk; forthcoming, World Scientific.
 
 - [Recent Developments in Algebraic Geometry](https://kasprzyk.work/reid/index.html): London Mathematical Society Lecture Note Series 478, Cambridge University Press, 2022. Table of contents with arXiv links.
 - [Interactions with Lattice Polytopes](https://kasprzyk.work/magdeburg/index.html): Springer Proceedings in Mathematics & Statistics 386, 2022. Table of contents with arXiv links.
