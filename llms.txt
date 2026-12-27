@@ -31,8 +31,6 @@ Contact: alexander.kasprzyk@warwick.ac.uk. Office B2.35, Zeeman Building, Univer
 
 ## Edited volumes
 
-- [Angles of Geometry: Proceedings of the Nottingham Geometry Seminar](https://kasprzyk.work/ag_proc/index.html): Edited by Livia Campo, Johannes Hofscheier and Alexander Kasprzyk; forthcoming, World Scientific.
-
 - [Recent Developments in Algebraic Geometry](https://kasprzyk.work/reid/index.html): London Mathematical Society Lecture Note Series 478, Cambridge University Press, 2022. Table of contents with arXiv links.
 - [Interactions with Lattice Polytopes](https://kasprzyk.work/magdeburg/index.html): Springer Proceedings in Mathematics & Statistics 386, 2022. Table of contents with arXiv links.
 
